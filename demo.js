@@ -153,6 +153,11 @@ function act(s,a,offset=0){
   case 'teacher':next(k,{teacherTab:0});break
   case 'follow':s.follow=!s.follow;say(s.follow?'已关注杨淇老师':'已取消关注');break
   case 'resume':next('lesson',{cid:n});s.latest=n;break
+  case 'begin':
+   if(!['found','success'].includes(s.current)||!mine(s,n))break
+   root('school',{cid:n,latest:n,day:0,section:0})
+   next('lesson')
+   break
   case 'lesson':study(p.idx);break
   case 'start':study(n);break
   case 'finish':end(s,p.idx);if(p.idx+1<c.lessons.length)p.idx++;else root('school');break
@@ -542,7 +547,20 @@ function screen(s){
   footer.push(dock('buy','确认模拟报名'));break
  case 'found':case 'success':{
   const found=page==='found',ids=found?s.claimed:s.joinMember?memberIds(s):[i]
-  put(pad(ico('checked','signalIcon'),title(found?'已同步 '+ids.length+' 门课':'已加入「我的课」'),note(found?'138 **** 0000　·　外部订单演示':'模拟报名完成，未产生扣费。'),...ids.map(j=>courseRow(j)),main('lesson','开始第一讲'),under('school','查看我的课')));break
+  navTitle=''
+  put(group('received'+(ids.length>2?' collection':ids.length===1?' singleCourse':''),
+   group('receiptIntro',group('receiptSeal',ico('check')),txt('receiptTitle',found?'领取成功':'报名成功'),
+    txt('receiptDetail',ids.length+' 门课已加入「我的课」'),!found&&small('模拟报名，未产生扣费')),
+   ...ids.map(j=>{
+    const course=cs[j],q=position(s,j),at=q.idx,resume=at>0||q.times[at]||q.done[at]
+    return group('receivedCourse',
+     btn('outline:'+j,'receivedCover',pic(course.cover||course.image,'full'),
+      group('coverCaption',txt('receivedTitle',course.name),group('lessonCount',txt('','共 '+course.lessons.length+' 讲'),ico('right','tiny')))),
+     {...btn('begin:'+j,'beginClass',txt('lessonTag',resume?'继续练习':'第一讲'),txt('flex1',course.lessons[at]),group('beginPlay',ico('triangle','miniPlay'))),
+       label:(resume?'继续练习':'播放第一讲')+'，'+course.name+'，'+course.lessons[at]})
+   }),
+   btn('school','allReceived',txt('','查看我的课'),ico('right','tiny'))))
+  break
  }
  case 'store':
   put(btn('sku:0','shopHero',pic('mat','full'),group('fade',title('棉麻随行瑜伽垫'),txt('caption','苔绿色　·　含同色背带　　¥168')),ico('arrow','shopGo')),
@@ -669,7 +687,7 @@ function render(offset=0){
  const m=makeScreen(s)
  app.dataset.view=m.page
  app.classList.toggle('immersive',['home','teacher','member','room','course','store','schedule','product'].includes(m.page))
- nav.innerHTML=(m.canBack?button('back','back',icon('back'),'aria-label="返回"'):'')+
+ nav.innerHTML=(!m.title?button('home','back',icon('close'),'aria-label="关闭并回到首页"'):m.canBack?button('back','back',icon('back'),'aria-label="返回"'):'')+
   (m.home?'<span class="currentNav">精选</span>'+button('catalog','','课程')+button('teacher','','老师'):'<span class="barTitle">'+m.title+'</span>')
  $('.choices').innerHTML=flow.scenes.map((t,i)=>button('scene'+i,'choice',t,'aria-pressed="'+((s.mode==='teacher'?4:s.scene)===i)+'"')).join('')
  $('footer').innerHTML=m.footer.map(html).join('')

@@ -77,6 +77,7 @@ footer{position:relative}
 .heroTap .full{pointer-events:none}
 .phone[data-view=home] header:not(.scrolled) #nav .currentNav:after{background:#d7f99f}
 
+
 /* Shared screen styles, converted to rpx by build.cjs. */
 .ico{display:block;width:22px;height:22px;flex:none;background-repeat:no-repeat;background-size:contain}
 .ico.tiny{width:16px;height:16px;color:#656e72}
@@ -438,10 +439,41 @@ input{background:transparent;border:0;border-bottom:1px solid #edf0ef;width:100%
 .sheet{border-radius:20px 20px 0 0}
 .sheetHead{height:60px}
 
+/* Received courses */
+.received{padding:0 18px 24px}
+.receiptIntro,.receiptSeal,.allReceived,.coverCaption,.lessonCount,.beginPlay{display:flex;align-items:center;justify-content:center}
+.receiptIntro{flex-direction:column;text-align:center;padding:12px 0 27px}
+.receiptSeal{width:48px;height:48px;border-radius:50%;background:#d7f99f;color:#103f38}
+.receiptSeal .ico{width:27px;height:27px;stroke-width:2.1}
+.receiptTitle{font-size:24px;font-weight:620;line-height:1.4;margin:12px 0 5px}
+.receiptDetail{font-size:14px;color:#5f6b69}
+.receivedCourse{border-radius:16px;overflow:hidden;margin-bottom:16px;background:#f3f6f5}
+.receivedCover{width:100%;height:148px;position:relative;color:white;text-align:left;background:#30493e}
+.receivedCover .full{object-position:50% 32%}
+.received.singleCourse .receivedCover{height:205px}
+.coverCaption{position:absolute;inset:0;justify-content:space-between;align-items:flex-end;padding:14px 16px;background:linear-gradient(transparent 30%,rgba(7,18,16,.79))}
+.receivedTitle{flex:1;min-width:0;font-size:21px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.lessonCount{margin-left:8px;font-size:13px;line-height:27px}
+.lessonCount .tiny{margin-left:3px;color:white}
+.beginClass{width:100%;padding:10px 14px 10px 16px;min-height:56px;text-align:left;font-size:15px}
+.beginClass .flex1{overflow-wrap:anywhere}
+.lessonTag{font-size:13px;color:#566762;line-height:16px;border-right:1px solid #cfd9d6;margin-right:11px;padding-right:11px}
+.beginPlay{width:34px;height:34px;background:#d7f99f;border-radius:50%;margin-left:8px}
+.beginPlay .ico{margin-left:2px}
+.allReceived{width:100%;min-height:48px;color:#196254;font-size:15px;font-weight:550}
+.allReceived .tiny{margin-left:4px;color:#196254}
+.collection .receivedCover{height:110px}
 @media(max-width:370px){
 .week{padding-left:10px;padding-right:10px}.days{margin-left:-6px;margin-right:-6px}.date{min-width:44px}
 
 .heroBottom{padding-right:14px;padding-left:14px}.fade{padding-right:14px;padding-left:14px;padding-bottom:16px}.tryBg{padding:7px 10px}
 .pad{padding-left:15px;padding-right:15px}.headline{font-size:23px}.price{font-size:20px}.square{height:139px}.tutor .meta{font-size:12px}
 .ghost{padding:0 10px}.study .headline{font-size:22px}.productShot{height:310px}
+}
+
+@media(max-height:780px){
+ .receiptIntro{padding:4px 0 20px}.receivedCover{height:clamp(110px,18vh,140px)}.receivedCourse{margin-bottom:12px}
+}
+@media(max-height:675px){
+ .receiptSeal{width:36px;height:36px}.receiptSeal .ico{width:21px;height:21px}.receiptTitle{font-size:22px;margin:7px 0 2px}.receiptIntro{padding:2px 0 16px}.receivedCover{height:104px}.receivedCourse{margin-bottom:10px}.beginClass{min-height:50px;padding-top:8px;padding-bottom:8px}
 }
